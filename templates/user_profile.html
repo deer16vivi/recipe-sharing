@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.username }}'s Profile - Recipe Sharing Website{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <!-- User Info Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+                                padding: 2rem; border-radius: 12px 12px 0 0; color: white;">
+                        <i class="fas fa-user-circle" style="font-size: 3rem;"></i>
+                        <h3 class="mt-3 mb-0">{{ user.username }}</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <p class="text-muted">{{ user.bio if user.bio else "No bio provided" }}</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i>
+                                Joined {{ user.created_at.strftime('%B %Y') }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Recipes -->
+        <div class="col-lg-9">
+            <h2 class="mb-4" style="color: var(--primary-dark);">
+                <i class="fas fa-book"></i> {{ user.username }}'s Recipes
+            </h2>
+            
+            {% if recipes %}
+                <div class="row">
+                    {% for recipe in recipes %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <a href="{{ url_for('main.recipe_detail', recipe_id=recipe.id) }}" 
+                                           style="color: var(--primary-medium); text-decoration: none;">
+                                            {{ recipe.title }}
+                                        </a>
+                                    </h5>
+                                    
+                                    <p class="card-text text-truncate">{{ recipe.description }}</p>
+                                    
+                                    <!-- Recipe Info -->
+                                    <div class="row text-center mb-3 small">
+                                        <div class="col-4">
+                                            <i class="fas fa-clock" style="color: var(--primary-light);"></i><br>
+                                            <small>{{ recipe.prep_time + recipe.cook_time }} min</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <i class="fas fa-users" style="color: var(--primary-light);"></i><br>
+                                            <small>{{ recipe.servings }}</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <i class="fas fa-comments" style="color: var(--primary-light);"></i><br>
+                                            <small>{{ recipe.comments|length }}</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Categories -->
+                                    {% if recipe.categories %}
+                                        <div class="mb-3">
+                                            {% for category in recipe.categories %}
+                                                <span class="badge" style="background-color: var(--primary-light); color: white;">
+                                                    {{ category.name }}
+                                                </span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <!-- View Button -->
+                                    <a href="{{ url_for('main.recipe_detail', recipe_id=recipe.id) }}" 
+                                       class="btn btn-primary btn-sm w-100">
+                                        <i class="fas fa-eye"></i> View Recipe
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>{{ user.username }}</strong> hasn't shared any recipes yet.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

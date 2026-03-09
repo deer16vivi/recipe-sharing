@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Home - RecipeShare{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5 mb-5">
+    <h1 class="display-3" style="color: #5c4033; font-size: 3.5rem;">Welcome to RecipeShare</h1>
+    <p class="lead" style="color: #6b5d52; font-size: 1.3rem;">Discover and share delicious recipes with our community
+    </p>
+    {% if not current_user %}
+    <div class="mt-4">
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-2">🚀 Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg"
+            style="color: #8b6f47; border-color: #8b6f47;">Login</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <form method="GET" action="{{ url_for('search') }}" class="mb-4">
+            <div class="input-group input-group-lg">
+                <input type="text" class="form-control" name="q" placeholder="🔍 Search recipes..."
+                    value="{{ request.args.get('q', '') }}" style="border-radius: 8px 0 0 8px;">
+                <button class="btn btn-primary" type="submit" style="border-radius: 0 8px 8px 0;">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2 class="mb-4" style="font-size: 2.5rem;">✨ Latest Recipes</h2>
+
+{% if recipes %}
+<div class="row">
+    {% for recipe in recipes %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}"
+                style="height: 280px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title" style="color: #5c4033;">{{ recipe.title }}</h5>
+                <p class="card-text" style="color: #6b5d52;">{{ recipe.description[:100] }}...</p>
+                <p class="small" style="color: #8b6f47;">By <a
+                        href="{{ url_for('user_profile', username=recipe.author.username) }}"
+                        style="color: #8b6f47; font-weight: 600;">@{{ recipe.author.username }}</a></p>
+                <div class="mb-3">
+                    <span class="badge badge-info">⏱️ {{ recipe.prep_time }}m prep</span>
+                    <span class="badge badge-info" style="margin-left: 8px;">🍳 {{ recipe.cook_time }}m cook</span>
+                    <span class="badge badge-info" style="margin-left: 8px;">👥 {{ recipe.servings }} servings</span>
+                </div>
+            </div>
+            <div class="card-footer bg-white border-top-0" style="border-color: #e8dfd6;">
+                <a href="{{ url_for('recipe_detail', id=recipe.id) }}" class="btn btn-primary w-100">View Recipe →</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<nav>
+    <ul class="pagination justify-content-center mt-5">
+        {% if has_prev %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('index', page=page-1) }}">← Previous</a></li>
+        {% endif %}
+        <li class="page-item active"><span class="page-link"
+                style="background-color: #8b6f47; border-color: #8b6f47;">Page {{ page }}</span></li>
+        {% if has_next %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('index', page=page+1) }}">Next →</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% else %}
+<div class="alert alert-info" style="background-color: #e3f2fd; border-color: #90caf9; color: #1565c0;">
+    📭 No recipes found. {% if current_user %}<a href="{{ url_for('add_recipe') }}"
+        style="color: #1565c0; font-weight: 600;">Create your first recipe!</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

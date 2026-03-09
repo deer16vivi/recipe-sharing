@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }} - RecipeShare{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <img src="{{ recipe.image_url }}" class="img-fluid rounded mb-4" style="max-height: 400px; width: 100%; object-fit: cover;">
+        <h1>{{ recipe.title }}</h1>
+        <p style="color: #6b5d52;">By <a href="{{ url_for('user_profile', username=recipe.author.username) }}">{{ recipe.author.username }}</a></p>
+        
+        <div class="row my-4">
+            <div class="col-md-3"><strong>⏱ Prep Time:</strong> {{ recipe.prep_time }} min</div>
+            <div class="col-md-3"><strong>🔥 Cook Time:</strong> {{ recipe.cook_time }} min</div>
+            <div class="col-md-3"><strong>🍽 Servings:</strong> {{ recipe.servings }}</div>
+        </div>
+
+        <h3 class="mt-5">Description</h3>
+        <p>{{ recipe.description }}</p>
+
+        <h3 class="mt-5">Ingredients</h3>
+        <ul style="line-height: 2;">
+            {% for ingredient in recipe.ingredients.split('\n') %}
+                {% if ingredient.strip() %}<li>{{ ingredient }}</li>{% endif %}
+            {% endfor %}
+        </ul>
+
+        <h3 class="mt-5">Instructions</h3>
+        <p style="white-space: pre-wrap; line-height: 1.8;">{{ recipe.instructions }}</p>
+
+        {% if current_user and current_user.id == recipe.author_id %}
+        <div class="mt-5">
+            <a href="{{ url_for('edit_recipe', id=recipe.id) }}" class="btn btn-warning me-2">Edit</a>
+            <a href="{{ url_for('delete_recipe', id=recipe.id) }}" class="btn btn-danger" onclick="return confirm('Delete recipe?')">Delete</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

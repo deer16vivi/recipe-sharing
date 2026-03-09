@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ self.page_title() }} - Recipe Sharing Website{% endblock %}
+
+{% block content %}
+    <div class="text-center mt-5 mb-5">
+        <h1 style="font-size: 5rem; color: var(--primary-light);">
+            {% block error_code %}404{% endblock %}
+        </h1>
+        <h2 style="color: var(--primary-dark);" class="mb-3">
+            {% block error_title %}Page Not Found{% endblock %}
+        </h2>
+        <p class="text-muted mb-4" style="font-size: 1.1rem;">
+            {% block error_message %}The page you're looking for doesn't exist.{% endblock %}
+        </p>
+        <div>
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-home"></i> Go to Home
+            </a>
+            {% if user_id %}
+                <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

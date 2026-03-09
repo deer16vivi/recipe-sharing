@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Register - RecipeShare{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card" style="box-shadow: 0 8px 25px rgba(92, 64, 51, 0.15);">
+            <div class="card-header text-center py-4">
+                <h2 style="margin-bottom: 0;">👋 Join RecipeShare</h2>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-control" name="username" placeholder="Choose username" required
+                            autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password" placeholder="Create password"
+                            required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" name="confirm_password"
+                            placeholder="Confirm password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3 mb-3">Create Account</button>
+                </form>
+                <p class="text-center" style="color: #6b5d52;">Already have account? <a href="{{ url_for('login') }}"
+                        style="font-weight: 600;">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

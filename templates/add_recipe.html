@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Add Recipe - RecipeShare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>➕ Add New Recipe</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label for="title" class="form-label fw-600" style="color: #5c4033;">Recipe Title</label>
+                        <input type="text" class="form-control" id="title" name="title"
+                            placeholder="e.g., Chocolate Chip Cookies" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-600" style="color: #5c4033;">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"
+                            placeholder="Brief description of your recipe..." required></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label for="ingredients" class="form-label fw-600" style="color: #5c4033;">Ingredients (one per
+                            line)</label>
+                        <textarea class="form-control" id="ingredients" name="ingredients" rows="6"
+                            placeholder="2 cups flour&#10;1 cup sugar&#10;2 eggs&#10;..." required></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label for="instructions" class="form-label fw-600" style="color: #5c4033;">Instructions</label>
+                        <textarea class="form-control" id="instructions" name="instructions" rows="6"
+                            placeholder="Step 1: Mix ingredients...&#10;Step 2: ..." required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <label for="prep_time" class="form-label fw-600" style="color: #5c4033;">Prep Time
+                                (minutes)</label>
+                            <input type="number" class="form-control" id="prep_time" name="prep_time" value="0" min="0">
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label for="cook_time" class="form-label fw-600" style="color: #5c4033;">Cook Time
+                                (minutes)</label>
+                            <input type="number" class="form-control" id="cook_time" name="cook_time" value="0" min="0">
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label for="servings" class="form-label fw-600" style="color: #5c4033;">Servings</label>
+                            <input type="number" class="form-control" id="servings" name="servings" value="1" min="1">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="image_url" class="form-label fw-600" style="color: #5c4033;">Image URL</label>
+                        <input type="url" class="form-control" id="image_url" name="image_url"
+                            placeholder="https://example.com/recipe-image.jpg">
+                        <small class="form-text" style="color: #6b5d52;">📸 Paste a URL to a beautiful image of your
+                            recipe</small>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-primary">✅ Add Recipe</button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
